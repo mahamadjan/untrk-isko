@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-dark: #0f172a; /* slate-900 */
+  --color-primary-darker: #020617; /* slate-950 */
+  --color-accent-blue: #3b82f6; /* blue-500 */
+  --color-accent-blue-glow: rgba(59, 130, 246, 0.5);
+  --color-accent-red: #ef4444; /* red-500 */
+  --color-accent-red-glow: rgba(239, 68, 68, 0.5);
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-primary-darker text-white font-sans antialiased selection:bg-accent-blue selection:text-white;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  
+  .neon-text-blue {
+    text-shadow: 0 0 10px var(--color-accent-blue-glow);
+  }
+  
+  .neon-text-red {
+    text-shadow: 0 0 10px var(--color-accent-red-glow);
+  }
+  
+  .neon-border-blue {
+    box-shadow: 0 0 10px var(--color-accent-blue-glow), inset 0 0 10px var(--color-accent-blue-glow);
+  }
+}
+
+/* Custom scrollbar for a premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-primary-darker;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+}
